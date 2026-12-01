@@ -1,6 +1,6 @@
-# NanoTrade specification
+# FPGA Market Data Processing Engine specification
 
-NanoTrade reconstructs the displayed book of one configured Nasdaq stock locate from a length-prefixed stream of ITCH 5.0 payloads. It evaluates a configurable policy after each successful mutation and may emit a simulated order. It works offline with synchronous ready/valid interfaces.
+FPGA Market Data Processing Engine reconstructs the displayed book of one configured Nasdaq stock locate from a length-prefixed stream of ITCH 5.0 payloads. It evaluates a configurable policy after each successful mutation and may emit a simulated order. It works offline with synchronous ready/valid interfaces.
 
 - Input width is eight bits. A transfer occurs on a rising edge when ready and valid are both high. The two-byte big-endian length counts the payload only. Use reset to abandon a partial frame.
 - Input and output producers hold valid and data stable while stalled. A synchronous active-high reset flushes pipeline, book, configuration, and risk state. No crossings are present.

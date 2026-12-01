@@ -1,4 +1,4 @@
-# NanoTrade audit
+# FPGA Market Data Processing Engine audit
 
 The audit started from the clean local `09f27ab` commit. Its parent, `0cc8a41`, introduced the bounded streaming core, independent C++ engine, and simulation fixtures. The follow-up overlaps parser decode with the next frame's high length byte and carries typed authorization fields into the risk ledger. The historical parser baseline is retained in the parent commit; the audit reran the current design and inspected the prior results and source diff. The dense fixture generator is the same across both revisions at 10,000 frames. [Historical counters](../results/parser-baseline.csv)
 

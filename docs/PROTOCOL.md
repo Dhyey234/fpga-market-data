@@ -1,6 +1,6 @@
 # Protocol and control interface
 
-Payload layouts follow Nasdaq TotalView-ITCH 5.0 sections 4.3 and 4.4. Offset zero is the first payload byte. Each frame begins with an unsigned two-byte big-endian payload length. This envelope is the NanoTrade replay input contract. [Nasdaq TotalView-ITCH 5.0 specification](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification_5.0.pdf#page=12)
+Payload layouts follow Nasdaq TotalView-ITCH 5.0 sections 4.3 and 4.4. Offset zero is the first payload byte. Each frame begins with an unsigned two-byte big-endian payload length. This envelope is the FPGA Market Data Processing Engine replay input contract. [Nasdaq TotalView-ITCH 5.0 specification](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification_5.0.pdf#page=12)
 
 | Type | Bytes | Message-specific payload fields |
 | --- | ---: | --- |

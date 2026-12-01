@@ -1,6 +1,6 @@
-# NanoTrade technical case study
+# FPGA Market Data Processing Engine technical case study
 
-NanoTrade is an offline implementation of the path from an exchange market-data update to a simulated order. Its engineering question is whether byte framing, order-book mutation, strategy, and risk can maintain fixed uncontended latency while absorbing bursts and preserving exact state.
+FPGA Market Data Processing Engine is an offline implementation of the path from an exchange market-data update to a simulated order. Its engineering question is whether byte framing, order-book mutation, strategy, and risk can maintain fixed uncontended latency while absorbing bursts and preserving exact state.
 
 ![Architecture](architecture.svg)
 

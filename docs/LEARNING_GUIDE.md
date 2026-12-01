@@ -1,4 +1,4 @@
-# Learning NanoTrade from the clock edge up
+# Learning FPGA Market Data Processing Engine from the clock edge up
 
 Follow two add messages in `build/vectors/wave.itch`. The first makes a bid; the second makes an ask and enables a two-sided signal. Run `make test`, load `build/verification/pipeline.vcd` in a waveform viewer, and correlate it with the `wave` rows in `latency.csv`. Use the `cycles` bus as the edge number.
 
@@ -10,7 +10,7 @@ A clock period must accommodate launch clock-to-output, logic and routing, desti
 
 ## Exchange mechanics and binary data
 
-An exchange maintains resting limit orders and matches eligible incoming instructions. Best bid is the maximum resting bid and best ask is the minimum resting ask. Their difference is the spread when the market is unlocked and uncrossed. Order-by-order feed messages identify individual resting orders; an aggregated price ladder reports total size per price. NanoTrade uses the IDs for modifications and the aggregates for signals. It reconstructs visible quantities from a replay. It does not implement matching priority or exchange state.
+An exchange maintains resting limit orders and matches eligible incoming instructions. Best bid is the maximum resting bid and best ask is the minimum resting ask. Their difference is the spread when the market is unlocked and uncrossed. Order-by-order feed messages identify individual resting orders; an aggregated price ladder reports total size per price. FPGA Market Data Processing Engine uses the IDs for modifications and the aggregates for signals. It reconstructs visible quantities from a replay. It does not implement matching priority or exchange state.
 
 Open [PROTOCOL.md](PROTOCOL.md) and manually decode the test fixture. The first two bytes say how many bytes to consume next. The common ITCH timestamp is a 48-bit unsigned network-order integer. The price in a C execution is the execution price. Resting quantity is deducted at the stored display price. On U, the old reference ceases to exist and the existing side belongs to the new reference.
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "nanotrade",
-  "title": "NanoTrade",
+  "title": "FPGA Market Data Processing Engine",
   "summary": "An offline FPGA-oriented ITCH market-data, limit order book, strategy and simulated risk pipeline.",
   "technologies": ["SystemVerilog", "C++20", "Python", "Verilator", "Yosys", "nextpnr", "Lattice ECP5"],
   "architecture": "architecture.svg",

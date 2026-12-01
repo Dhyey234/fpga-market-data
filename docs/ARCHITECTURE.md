@@ -1,6 +1,6 @@
 # Streaming architecture
 
-![NanoTrade hardware architecture](../portfolio/architecture.svg)
+![FPGA Market Data Processing Engine hardware architecture](../portfolio/architecture.svg)
 
 A byte parser assembles the length envelope and writes a normalized event into a ready/valid FIFO. The book updates its authoritative slots and aggregate levels, then presents a snapshot with the decision status. A strategy registers a candidate only when the mutation succeeded and BBO is valid. Risk registers the authorized fields, and a combinational encoder packs them into a stable binary record. The external simulated sink can accept the record or apply backpressure.
 

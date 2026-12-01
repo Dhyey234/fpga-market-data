@@ -1,4 +1,4 @@
-# Working in NanoTrade
+# Working in FPGA Market Data Processing Engine
 
 - Keep execution offline. Synthetic ITCH fixtures and local simulated order records are sufficient for regression and performance work.
 - Start with `make lint test`. Use `JOBS=2` or lower when sharing the workstation.

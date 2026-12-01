@@ -1,4 +1,4 @@
-# NanoTrade interview preparation
+# FPGA Market Data Processing Engine interview preparation
 
 The implementation was generated with an engineering agent. Use these questions to build and demonstrate independent understanding. Reproduce the baseline and complete an exercise yourself before discussing personal contributions.
 

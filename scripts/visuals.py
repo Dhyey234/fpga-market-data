@@ -68,7 +68,7 @@ class Svg:
 
 
 def architecture():
-    svg = Svg("NanoTrade streaming core",
+    svg = Svg("FPGA market data streaming core",
               "Default single-clock RTL and local simulation interfaces", height=410)
     boxes = [
         ("ITCH parser", ["8-bit framed ingress", "Decode and filter"]),
