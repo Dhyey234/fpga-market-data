@@ -1,0 +1,4 @@
+scenario,cycles,bytes,ingress_stall,egress_stall,fifo_peak,orders,retire_errors,risk_peak,position,parsed,malformed,unsupported,filtered,book_ok,book_missing,book_duplicate,book_full,book_price_range,book_quantity,book_invalid,risk_pass,risk_killed,risk_invalid,risk_quantity,risk_price,risk_outstanding,risk_position,risk_rate
+dense,380012,370006,9999,0,1,9999,0,1,0,10000,0,0,0,10000,0,0,0,0,0,0,9999,0,0,0,0,0,0,0
+burst,506497,370006,9946,0,1,9999,0,1,0,10000,0,0,0,10000,0,0,0,0,0,0,9999,0,0,0,0,0,0,0
+stalled,416987,370006,46974,136507,4,9999,0,1,0,10000,0,0,0,10000,0,0,0,0,0,0,9999,0,0,0,0,0,0,0
