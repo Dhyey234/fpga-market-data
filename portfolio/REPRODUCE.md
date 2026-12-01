@@ -1,13 +1,14 @@
 # Reproduce the portfolio figures
 
-Run from the NanoTrade repository root.
+Run offline from the repository root with compatible local tooling available. Two compilation workers are sufficient.
 
 ```sh
-make setup
-make lint test
-make pnr
-make sweep
-make results
+make -j2 JOBS=2 lint test
+make -j2 JOBS=2 benchmark
+make -j2 JOBS=2 pnr
+make -j2 JOBS=2 results
 ```
 
-Use `make setup` on the pinned Ubuntu amd64 environment, or supply an equivalent toolchain in PATH. The final command reruns simulation and the single-process C++ benchmark, then writes charts, `benchmarks.json`, and compact evidence. Inspect `build/verification/pipeline.vcd` in a waveform viewer, `build/verification/latency.csv` for per-order stamps and `build/synthesis/pnr.json` for routed timing. [Full methodology](../docs/BENCHMARKS.md)
+Run `make -j2 JOBS=2 sweep` before `results` if you need to regenerate the alternate capacity mappings. The assembler reads source-matched synthesis and route artifacts from `build/synthesis/`. When those artifacts are already available, `make results` can reuse them. It reruns the simulation and CPU trial suite, then writes JSON, compact CSVs and SVGs. A clean workspace needs the tools installed or cached for offline execution.
+
+Inspect `build/verification/pipeline.vcd` for waveforms, `build/verification/latency.csv` for per-order stamps, and `build/synthesis/pnr.json` for final routed timing. [Audit scope](../docs/AUDIT.md) · [Full measurement methodology](../docs/BENCHMARKS.md)

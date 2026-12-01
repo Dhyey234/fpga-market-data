@@ -16,7 +16,7 @@ Overlapping decode with the next high length byte eliminated 9,999 input stall c
 
 ![Latency distribution](visuals/latency.svg)
 
-The C++ replay measures per-frame batch runtime and the RTL simulation reports clock edges. Yosys maps the design to ECP5 resources and nextpnr estimates routed core timing. Tool versions, sizing, and evidence are available in the [benchmark data](benchmarks.json) and [methodology](../docs/BENCHMARKS.md).
+The C++ replay measures per-frame batch runtime and the RTL simulation reports clock edges. Yosys maps the design to ECP5 resources and nextpnr estimates routed core timing. The audit reproduced the RTL counters and a 29.48 MHz routed ECP5 core estimate against a 25 MHz constraint. The routed bottleneck runs from a book quantity register into the strategy stage. The one-byte input still sets the dense profile’s event rate. [Benchmark data](benchmarks.json) · [Audit](../docs/AUDIT.md) · [Production design differences](../docs/ARCHITECTURE.md#bottlenecks-and-production-design)
 
 ## Résumé wording after independent reproduction
 

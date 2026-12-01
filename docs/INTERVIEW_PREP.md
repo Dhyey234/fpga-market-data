@@ -50,3 +50,15 @@ Messages and two-byte lengths are not generally aligned to beats. A beat can con
 4. Add a software-only out-of-order partial-fill ledger. Derive how a partially filled sell should affect filled position, open reservation, and order count. Test overfills and duplicate completion IDs.
 5. Generate a latency-critical path report for a different seed or slot count and explain whether the estimated change comes primarily from routing, logic depth, or placement.
 6. Write a separate generator for locked, crossed, and uncrossed BBO transitions, then predict the differences among strategy modes before running it.
+
+## Defend the audit findings
+
+**What limits throughput and what limits frequency?** Dense replay spends almost all its time accepting bytes. A typical replace consumes 37 bytes including the length envelope, yielding about 27 frames per 1,000 cycles. Frequency is governed by the placed logic and routing. For the default seed, the routed worst path runs from an ask aggregate register to a strategy register enable, with routing contributing about two thirds of its delay. A wider input would raise the offered event rate and expose downstream scheduling limits. With an always-ready sink, the single pending authorization allows at most one successful authorization every two cycles.
+
+**What would you trust about the backpressure result?** The same replay sent 9,999 records in each traffic profile. Periodic sink stalls reached depth four, and the harness compared each offered order with the oracle while the RTL assertions checked stability. The stalled P99 of 399 cycles and maximum of 651 describe that schedule. A receiver held closed indefinitely can block the pipeline indefinitely. An Ethernet feed needs buffering sized to burst requirements and recovery after overflow.
+
+**What would you change first for production and how would you test it?** Establish a trusted sequence and a recovery protocol at ingress before relying on book state. Treat stale data or unrecoverable gaps as a condition that inhibits new authorizations. Design a recovery exercise that drops, duplicates, and reorders input, then verifies the reconstructed book at a known sequence. For egress, reconcile orders by session and ID across acknowledgements, partial fills, cancels, and reconnects. Measure each stage with defined clock and I/O boundaries once a board is available.
+
+**What do the CPU and FPGA numbers let you compare?** The CPU is a host wall-clock batch average, the simulator counts rising-edge intervals, and nextpnr estimates a clock-domain limit for a routed core. To compare end-to-end performance, define equivalent arrival and departure points, account for transport and queuing, and collect measurements for both implementations under the same workload. Keep the six-cycle simulated result, the 25 MHz constraint, and the 29.48 MHz route estimate distinct.
+
+[Audit evidence](AUDIT.md) · [Measurement definitions](BENCHMARKS.md)

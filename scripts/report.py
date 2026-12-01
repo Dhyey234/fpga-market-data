@@ -16,6 +16,7 @@ BUILD = Path("build")
 EVIDENCE = Path("results")
 SYNTH = BUILD / "synthesis"
 PROFILES = ("dense", "burst", "stalled")
+BASELINE_COMMIT = "0cc8a41344795aa18a617f1eee5aebb076fc3ab4"
 STAGES = {
     "parse_after_last_byte": ("last", "parse"),
     "book_path_from_decode": ("parse", "apply"),
@@ -85,7 +86,7 @@ def summarize():
     baseline = {row.pop("scenario"): row for row in rows(EVIDENCE / "parser-baseline.csv", "scenario")}
     speedup = {}
     for name in PROFILES:
-        if baseline[name]["bytes"] == scenarios[name]["bytes"]:
+        if all(baseline[name][key] == scenarios[name][key] for key in ("bytes", "parsed", "orders")):
             old_cycles, new_cycles = baseline[name]["cycles"], scenarios[name]["cycles"]
             speedup[name] = {"baseline_cycles": old_cycles, "optimized_cycles": new_cycles,
                              "throughput_improvement_pct": (old_cycles / new_cycles - 1) * 100}
@@ -153,13 +154,16 @@ def summarize():
     if sweep:
         result["capacity_sweep"] = sweep
     if mapped_current and (routed := optional_json(SYNTH / "pnr.json")):
-        clock, = routed["fmax"].values()
-        path = routed["critical_paths"][0]["path"]
+        clock = routed["fmax"]["clk"]
+        path = next(entry["path"] for entry in routed["critical_paths"]
+                    if entry["from"] == entry["to"] == "posedge clk")
         result["place_and_route"] = {
             "tool": (SYNTH / "nextpnr.version").read_text().strip(),
             "device": "LFE5U-25F CABGA256 speed grade 6",
             "out_of_context": True,
             "seed": 1,
+            "clock": "clk",
+            "report_sha256": digest(SYNTH / "pnr.json"),
             "target_mhz": clock["constraint"], "estimated_fmax_mhz": clock["achieved"],
             "timing_target_met": clock["achieved"] >= clock["constraint"],
             "utilization": routed["utilization"],
@@ -179,11 +183,40 @@ def summarize():
 
     portfolio = {
         "schema_version": result["schema_version"],
+        "scope": {
+            "traffic": "synthetic length-framed ITCH replay",
+            "output": "local simulated order records",
+            "live_exchange_connectivity": False,
+            "physical_fpga_testing": False,
+        },
+        "measurement_boundaries": {
+            "simulated_rtl": {
+                "tick_to_order": "final payload byte acceptance to simulated sink acceptance",
+                "framed_input_to_order": "first length byte acceptance to simulated sink acceptance",
+                "latency_unit": "simulated rising-edge intervals",
+                "throughput_unit": "complete frames per simulated cycle including drain",
+            },
+            "cpu_measured": {
+                "latency_unit": "host wall-clock ns per frame averaged within each replay trial",
+                "timed_work": "in-memory decode, book, strategy, risk, encoding, checksum and cancel",
+            },
+            "fpga": {
+                "synthesis": "Yosys ECP5 mapped primitive counts",
+                "place_and_route": "nextpnr out-of-context core estimate without board I/O constraints",
+            },
+        },
+        "configuration": result["configuration"],
         "verification": result["verification"],
         "simulated_rtl": {name: {**scenarios[name], "latencies_cycles": stats[name]}
                           for name in PROFILES},
         "cpu_measured": cpu_stage,
         "parser_decode_overlap": speedup,
+        "parser_baseline": {
+            "commit": BASELINE_COMMIT,
+            "counters": "../results/parser-baseline.csv",
+            "comparison_keys": ["bytes", "parsed", "orders"],
+        },
+        "artifact_sha256": result["artifacts"],
         "evidence": "../results/metrics.json",
     }
     for key in ("synthesis", "capacity_sweep", "place_and_route"):

@@ -30,5 +30,5 @@
 <line x1="781" y1="185" x2="803" y2="185" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
 <line x1="918" y1="271" x2="411" y2="271" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="665" y="298" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="middle">With space at decode, accept the next high byte and enter Length low.</text>
-<text x="39" y="337" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">A blocked decoder retains its complete frame and holds ingress ready low.</text>
+<text x="39" y="337" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">Without a next byte, decode returns to Length high. If blocked, it holds the frame.</text>
 </svg>

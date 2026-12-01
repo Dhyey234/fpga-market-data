@@ -9,7 +9,7 @@
 <rect x="39" y="127" width="494" height="129" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
 <rect x="52" y="141" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
 <text x="52" y="167" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">C++ CPU replay</text>
-<text x="52" y="189" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">190.23 median ns per frame (measured wall time)</text>
+<text x="52" y="189" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">69.75 median ns per frame (measured wall time)</text>
 <text x="52" y="210" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">15 trials · parse, update, signal, risk, encode and settle</text>
 <rect x="548" y="127" width="533" height="129" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
 <rect x="561" y="141" width="20" height="3" rx="1" fill="#254fd4" stroke="none"/>

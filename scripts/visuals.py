@@ -69,26 +69,31 @@ class Svg:
 
 def architecture():
     svg = Svg("NanoTrade streaming core",
-              "One clock domain · default elaboration · forward data and ready/valid handshakes")
+              "Default single-clock RTL and local simulation interfaces", height=410)
     boxes = [
-        ("ITCH parser", ["8-bit ingress", "Length + payload"]),
+        ("ITCH parser", ["8-bit framed ingress", "Decode and filter"]),
         ("Event FIFO", ["4 × 345 bits", "Normalized events"]),
         ("Order book", ["8 order slots", "16 levels per side"]),
-        ("Strategy", ["BBO + spread", "Four signal modes"]),
-        ("Risk + encoder", ["Pre-trade gate", "4 ledger entries"]),
-        ("Simulated sink", ["20-byte record", "Full fill or cancel"]),
+        ("Strategy", ["Post-update BBO", "One candidate slot"]),
+        ("Risk & encode", ["Limits and exposure", "One pending order"]),
+        ("Replay sink", ["20-byte order", "Full fill or cancel"]),
     ]
+    svg.line(39, 118, 898, 118, TEAL, 2)
+    svg.text(39, 141, "RTL core", 14, TEAL, 700)
+    svg.text(924, 141, "TEST HARNESS", 13, BLUE, 700)
     for i, (name, details) in enumerate(boxes):
-        x = 38 + i*177
-        svg.box(x, 134, 151, 103, name, details, TEAL if i < 4 else BLUE)
+        x = 39 + i*177
+        svg.box(x, 158, 151, 103, name, details, TEAL if i < 5 else BLUE)
         if i:
-            svg.line(x-23, 185, x-5, 185, MUTED, 2, True)
-    svg.line(1060, 270, 54, 270, MUTED, 2, True)
-    svg.text(555, 294, "Backpressure propagates toward byte ingress as holding stages fill.",
-             15, MUTED, anchor="middle")
-    svg.text(38, 337, "Instrumentation", 15, TEAL, 700)
-    svg.text(195, 337, "Cycle stamps · parser outcomes · book/risk audits · utilization and stall counters",
-             15, MUTED)
+            svg.line(x-22, 208, x-5, 208, MUTED, 2, True)
+    svg.line(999, 263, 999, 300, MUTED, 2)
+    svg.line(999, 300, 822, 300, MUTED, 2)
+    svg.line(822, 300, 822, 266, MUTED, 2, True)
+    svg.text(910, 323, "Completion by order ID", 14, MUTED, anchor="middle")
+    svg.line(741, 300, 47, 300, MUTED, 2, True)
+    svg.text(394, 323, "Ready propagates toward ingress as holding stages fill.", 14, MUTED, anchor="middle")
+    svg.text(39, 369, "Sideband interfaces", 15, TEAL, 700)
+    svg.text(227, 369, "Configuration writes · cycle stamps · book and risk audits · stall counters", 15, MUTED)
     svg.save("portfolio/architecture.svg")
 
 
@@ -107,7 +112,7 @@ def internals():
     svg.line(918, 271, 411, 271, MUTED, 2, True)
     svg.text(665, 298, "With space at decode, accept the next high byte and enter Length low.",
              15, MUTED, anchor="middle")
-    svg.text(39, 337, "A blocked decoder retains its complete frame and holds ingress ready low.", 15, MUTED)
+    svg.text(39, 337, "Without a next byte, decode returns to Length high. If blocked, it holds the frame.", 15, MUTED)
     svg.save("assets/parser.svg")
 
     svg = Svg("Book memory organization",
@@ -148,7 +153,8 @@ def internals():
 
 
 def timing(sample):
-    stamps = [("Last payload", "last"), ("Decode", "parse"), ("Apply", "apply"),
+    stamps = [("Last payload", "last"), ("Decode", "parse"),
+              ("FIFO write", None), ("Apply", "apply"),
               ("Signal", "signal"), ("Authorize", "risk"), ("Transmit", "transmit")]
     svg = Svg("Cycle timing of one approved event",
               f"Verilator wave fixture · simulated order {sample['id']} · final byte to output handshake")
@@ -159,10 +165,11 @@ def timing(sample):
         svg.text(x, 136, f"+{cycle}", 15, MUTED, anchor="middle")
     svg.line(96, 198, 978, 198, GRID, 4)
     for data, key in stamps:
-        x = 96 + 147*(sample[key]-last)
+        offset = sample[key] - last if key else sample["parse"] - last + 1
+        x = 96 + 147*offset
         svg.rect(x-8, 190, 16, 16, TEAL if key != "transmit" else BLUE, radius=8)
         svg.text(x, 239, data, 16, weight=700, anchor="middle")
-    svg.text(39, 319, f"Absolute cycles {last}–{sample['transmit']} · FIFO write is at +2.", 16, MUTED)
+    svg.text(39, 319, f"Absolute cycles {last}–{sample['transmit']} · ready sink and no queued events.", 16, MUTED)
     svg.save("assets/timing.svg")
 
 

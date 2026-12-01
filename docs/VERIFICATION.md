@@ -1,6 +1,6 @@
 # Verification
 
-Run `make lint test`. Both the unit testbench and integration harness run with Verilator assertions enabled. The builds use at most two compilation jobs by default.
+Run `make -j2 JOBS=2 lint test`. Both the unit testbench and integration harness run with Verilator assertions enabled. The builds use at most two compilation jobs by default.
 
 | Layer | What is checked |
 | --- | --- |

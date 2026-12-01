@@ -67,12 +67,12 @@
     "frames_per_replay": 10000,
     "kernel": "6.18.40.1-microsoft-standard-WSL2",
     "ns_per_frame": {
-      "max": 226.01,
-      "mean": 168.08300066666666,
-      "min": 103.103,
-      "p50": 190.226,
-      "p95": 226.01,
-      "p99": 226.01,
+      "max": 72.96799,
+      "mean": 69.86586266666667,
+      "min": 68.166,
+      "p50": 69.755,
+      "p95": 72.96799,
+      "p99": 72.96799,
       "samples": 15
     },
     "orders_per_replay": 9999,
@@ -294,6 +294,7 @@
     }
   },
   "place_and_route": {
+    "clock": "clk",
     "critical_path": {
       "delay_ns": 33.92500010877848,
       "end": "strategy.out_signal_TRELLIS_FF_Q_29",
@@ -303,6 +304,7 @@
     "device": "LFE5U-25F CABGA256 speed grade 6",
     "estimated_fmax_mhz": 29.476787567138672,
     "out_of_context": true,
+    "report_sha256": "a6cd0ad6c244df0c0316587d5dc04eaa92a488d0412437cbbb979fecb2e43c8d",
     "seed": 1,
     "target_mhz": 25,
     "timing_target_met": true,

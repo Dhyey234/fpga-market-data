@@ -8,6 +8,14 @@
   "benchmarks": "benchmarks.json",
   "case_study": "CASE_STUDY.md",
   "reproduce": "REPRODUCE.md",
+  "audit": "../docs/AUDIT.md",
+  "learning_guide": "../docs/LEARNING_GUIDE.md",
+  "interview_guide": "../docs/INTERVIEW_PREP.md",
+  "architecture_details": [
+    "../assets/parser.svg",
+    "../assets/book.svg",
+    "../assets/risk.svg"
+  ],
   "visuals": [
     "visuals/timing.svg",
     "visuals/waveform.svg",

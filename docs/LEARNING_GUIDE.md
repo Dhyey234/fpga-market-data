@@ -35,3 +35,19 @@ Sketch the exposure interval after a buy and sell are both outstanding. Starting
 - RTL edge counters measure pipeline timing. CPU wall time, Yosys cell counts, and nextpnr route-derived frequency answer different engineering questions.
 
 Read [ORDER_BOOK.md](ORDER_BOOK.md) for the BRAM and hash trade-offs, [ARCHITECTURE.md](ARCHITECTURE.md) for stage ownership, and [BENCHMARKS.md](BENCHMARKS.md) for the measurement definitions.
+
+## Lab 1 — Trace a real token
+
+1. Run `make -j2 JOBS=2 lint test`. Open the `wave` rows in `build/verification/latency.csv` and set a waveform cursor at cycle 89 in `build/verification/pipeline.vcd`.
+2. Follow the first order through edges 89, 90, 91, 92, 93, 94, and 95. Match each edge to a transfer or register update. Edge 91 is the FIFO write, so it has no separate stamp in the latency CSV.
+3. Subtract the first length-byte edge (48) and the final payload edge (89) from the transmit edge (95). Explain the 47-cycle and six-cycle answers. Use order 2 to see how a 37-byte framed replacement gives 42 and six cycles.
+
+[Annotated timing diagram](../assets/timing.svg) · [Waveform](../assets/waveform.svg) · [Sample cycle stamps](../results/pipeline-sample.csv)
+
+## Lab 2 — Explain where the time went
+
+1. In `build/verification/scenarios.csv`, verify that dense and stalled accept the same bytes and send the same 9,999 orders. Calculate `(10,000 / 370,013) × 1,000` frames per 1,000 cycles for dense and compare with stalled. Explain why the nominal six-cycle latency cannot be used to infer one order every six cycles.
+2. Use the latency rows to recompute stalled P99. Sort `transmit - last` and select the 9,900th value in the 9,999-sample list. Check that the four-entry FIFO peaked at capacity and explain why input could still advance during parts of the sink stall.
+3. Read `build/synthesis/pnr.json` after a routed run. Compare the `clk` constraint and achieved frequency, and sum the critical path's routing contributions. Compare that sum to the full path delay. Separately calculate the CPU median from per-trial elapsed time divided by 100,000 frames.
+
+[Measurement methods](BENCHMARKS.md) · [Backpressure and production constraints](ARCHITECTURE.md#bottlenecks-and-production-design)

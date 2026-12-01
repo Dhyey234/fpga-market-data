@@ -1,4 +1,19 @@
 {
+  "artifact_sha256": {
+    "dense_input_sha256": "38b3ebd41821051fd562fedf36a6514be1db8428818e7f1cc15968c861786927",
+    "latency_csv_sha256": "467301f1ff25910a75cd9709b829a3846a5e0b8faef77b15d8a0adc20b64fd7f",
+    "pipeline_vcd_sha256": "13012c888f5a9820c2b767c4c760b14ada2d97b0707a3f1dd202be0eb80e6aaf",
+    "reset_vcd_sha256": "66ae69bf22b3dbc2f3388cb5145bb5dfe8bbb26eff7859754d58a5fd0cdbc2fb",
+    "rtl_source_sha256": {
+      "rtl/itch_parser.sv": "4ee8ac525d14add2e6e4cfb504929e8be26fb1d96126db511dbe6eea2e7594b2",
+      "rtl/nanotrade.sv": "7f7b202856cef3c9c8ee92f9a8e7bb20d6dd78e0e04d85f407642571e2cabb92",
+      "rtl/order_book.sv": "b8191c689689ce91a7681a5d05d4ce6a12086acf0e59b64b5a14be2bc127e831",
+      "rtl/order_encoder.sv": "8c2221eba4843fd897f59e668db241f531b5e903f1f2148827b3bdb7c6046c80",
+      "rtl/order_signal.sv": "f93ab39a06c86cbac5d736150e04f0039170acd99cfce0742f8605b86f94ac36",
+      "rtl/risk_gate.sv": "5dce34797bb92a6f8b0461206925dae950b58f502da9594726666cf696297027",
+      "rtl/stream_fifo.sv": "98c2d641a5eb2b5a9bf86a1b49a6c0a274a4cc66ea35014d0ec9306858965302"
+    }
+  },
   "capacity_sweep": {
     "medium": {
       "event_fifo_depth": 4,
@@ -31,6 +46,19 @@
       "order_slots": 4
     }
   },
+  "configuration": {
+    "base_price_wire_units": 1000000,
+    "book_slot_payload_bits": 816,
+    "event_fifo_depth": 4,
+    "event_fifo_payload_bits": 1380,
+    "input_width_bits": 8,
+    "level_aggregate_payload_bits": 1120,
+    "order_slots": 8,
+    "price_levels_per_side": 16,
+    "risk_ledger_payload_bits": 260,
+    "risk_slots": 4,
+    "stock_locate": 42
+  },
   "cpu_measured": {
     "checksum": "e9b106e1221f6bdc",
     "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
@@ -38,12 +66,12 @@
     "frames_per_replay": 10000,
     "kernel": "6.18.40.1-microsoft-standard-WSL2",
     "ns_per_frame": {
-      "max": 226.01,
-      "mean": 168.08300066666666,
-      "min": 103.103,
-      "p50": 190.226,
-      "p95": 226.01,
-      "p99": 226.01,
+      "max": 72.96799,
+      "mean": 69.86586266666667,
+      "min": 68.166,
+      "p50": 69.755,
+      "p95": 72.96799,
+      "p99": 72.96799,
       "samples": 15
     },
     "orders_per_replay": 9999,
@@ -51,6 +79,31 @@
     "trials": 15
   },
   "evidence": "../results/metrics.json",
+  "measurement_boundaries": {
+    "cpu_measured": {
+      "latency_unit": "host wall-clock ns per frame averaged within each replay trial",
+      "timed_work": "in-memory decode, book, strategy, risk, encoding, checksum and cancel"
+    },
+    "fpga": {
+      "place_and_route": "nextpnr out-of-context core estimate without board I/O constraints",
+      "synthesis": "Yosys ECP5 mapped primitive counts"
+    },
+    "simulated_rtl": {
+      "framed_input_to_order": "first length byte acceptance to simulated sink acceptance",
+      "latency_unit": "simulated rising-edge intervals",
+      "throughput_unit": "complete frames per simulated cycle including drain",
+      "tick_to_order": "final payload byte acceptance to simulated sink acceptance"
+    }
+  },
+  "parser_baseline": {
+    "commit": "0cc8a41344795aa18a617f1eee5aebb076fc3ab4",
+    "comparison_keys": [
+      "bytes",
+      "parsed",
+      "orders"
+    ],
+    "counters": "../results/parser-baseline.csv"
+  },
   "parser_decode_overlap": {
     "burst": {
       "baseline_cycles": 506497,
@@ -69,6 +122,7 @@
     }
   },
   "place_and_route": {
+    "clock": "clk",
     "critical_path": {
       "delay_ns": 33.92500010877848,
       "end": "strategy.out_signal_TRELLIS_FF_Q_29",
@@ -78,6 +132,7 @@
     "device": "LFE5U-25F CABGA256 speed grade 6",
     "estimated_fmax_mhz": 29.476787567138672,
     "out_of_context": true,
+    "report_sha256": "a6cd0ad6c244df0c0316587d5dc04eaa92a488d0412437cbbb979fecb2e43c8d",
     "seed": 1,
     "target_mhz": 25,
     "timing_target_met": true,
@@ -198,6 +253,12 @@
     }
   },
   "schema_version": 1,
+  "scope": {
+    "live_exchange_connectivity": false,
+    "output": "local simulated order records",
+    "physical_fpga_testing": false,
+    "traffic": "synthetic length-framed ITCH replay"
+  },
   "simulated_rtl": {
     "burst": {
       "book_duplicate": 0,

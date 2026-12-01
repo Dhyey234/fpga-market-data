@@ -25,6 +25,8 @@
 <text x="96" y="239" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="middle">Last payload</text>
 <rect x="235" y="190" width="16" height="16" rx="8" fill="#0b706e" stroke="none"/>
 <text x="243" y="239" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="middle">Decode</text>
+<rect x="382" y="190" width="16" height="16" rx="8" fill="#0b706e" stroke="none"/>
+<text x="390" y="239" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="middle">FIFO write</text>
 <rect x="529" y="190" width="16" height="16" rx="8" fill="#0b706e" stroke="none"/>
 <text x="537" y="239" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="middle">Apply</text>
 <rect x="676" y="190" width="16" height="16" rx="8" fill="#0b706e" stroke="none"/>
@@ -33,5 +35,5 @@
 <text x="831" y="239" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="middle">Authorize</text>
 <rect x="970" y="190" width="16" height="16" rx="8" fill="#254fd4" stroke="none"/>
 <text x="978" y="239" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="middle">Transmit</text>
-<text x="39" y="319" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">Absolute cycles 89–95 · FIFO write is at +2.</text>
+<text x="39" y="319" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">Absolute cycles 89–95 · ready sink and no queued events.</text>
 </svg>

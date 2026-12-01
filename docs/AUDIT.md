@@ -1,0 +1,23 @@
+# NanoTrade audit
+
+The audit started from the clean local `09f27ab` commit. Its parent, `0cc8a41`, introduced the bounded streaming core, independent C++ engine, and simulation fixtures. The follow-up overlaps parser decode with the next frame's high length byte and carries typed authorization fields into the risk ledger. The historical parser baseline is retained in the parent commit; the audit reran the current design and inspected the prior results and source diff. The dense fixture generator is the same across both revisions at 10,000 frames. [Historical counters](../results/parser-baseline.csv)
+
+## Functional checks
+
+| Area | Reproduced evidence | Coverage boundary |
+| --- | --- | --- |
+| Binary parsing | The parser fixture produced 6 accepted events, 11 malformed frames, 1 unsupported frame, and 3 filtered frames. The standalone check verifies literal big-endian ID and timestamp values and decode stability while blocked. | A trusted two-byte length determines each boundary. Truncated input waits for more data or reset. The supported ITCH subset is A/F/E/C/X/D/U. |
+| Order book | Directed replay reached 8/8 slots and covered missing/duplicate IDs, full adds, window rejects, and oversize reductions. Unit tests cover full-book replace and maximum shares. RTL assertions recompute every level, while the oracle compares BBO prices, quantities, validity and spread. | One symbol in a 16-level window at the default elaboration. Larger configurations were mapped for resource comparison. |
+| Pre-trade risk | Replayed kill, quantity and price limits, invalid controls and time, ledger capacity, reserved and filled exposure, rate limits, signed extreme fills, and invalid retirements. Wire records were compared byte for byte. | The ledger accepts full fills and cancels in order. Tests configure the top before replay, with a standalone kill transition while an authorized record is pending. |
+| Backpressure and FIFO | A depth-three unit test exercises full push/pop, wrap, and drain. Periodic sink stalls filled the default depth-four FIFO and produced 33,549 ingress stalls and 127,219 egress stalls. The stalled profile drained with all 9,999 expected records. | The fixture source holds valid and data while blocked. The stall schedule is fixed and supplies no bound for an arbitrarily stalled receiver. |
+| Differential verification | All 29 RTL-vs-C++ scenarios plus separate reset recovery passed. Seeds 101, 202, and 303 contributed 12,000 mixed frames. C++ span decoding, hashed IDs, and ordered price maps provide structural independence from the RTL. | These runs exercise fixed seeds and directed traces. The reference shares the written protocol interpretation, and the scoreboard uses RTL transfer edges as observation points. |
+
+[Verification design](VERIFICATION.md) · [Regression counters](../results/regression.csv)
+
+## Performance and implementation checks
+
+- **Simulated RTL.** Continuous and burst replay measured six rising-edge intervals from final payload byte acceptance to sink acceptance. Dense replay took 370,013 cycles for 10,000 frames (27.03 frames per 1,000 cycles). Periodic sink stalls raised P99 to 399 cycles and the observed maximum to 651 cycles. The accounting includes pipeline drain. [Cycle and traffic definitions](BENCHMARKS.md)
+- **Measured CPU wall time.** The audit reran the C++ in-memory benchmark with 15 trials of 10 complete replays. It produced 10,000 frames and 9,999 encoded orders per replay and reproduced the retained checksum `e9b106e1221f6bdc`. The refreshed run measured 69.75 ns/frame at the median across batches. The earlier run measured 190.23 ns/frame with the same checksum and workload. These wall-clock trials capture run-to-run host variation as well as amortized engine work. [Trial CSV](../results/cpu-trials.csv)
+- **Mapped resources and routed timing.** The audit reran Yosys and nextpnr with seed 1 at 25 MHz using the default core. The final route reports 29.48 MHz against the 25 MHz constraint and reproduces the mapped netlist digest. The 23.65 MHz placement-only number is an intermediate estimate. Source digests also matched the retained alternate-capacity mapping reports. [Tool flow](../synthesis/README.md) · [Machine-readable evidence](../results/metrics.json)
+
+The core was exercised with synthetic input and local simulated order records. The timing run is out-of-context and has neither board I/O constraints nor physical FPGA measurements. An engineering agent performed the original implementation and this follow-up audit. [Production design differences](ARCHITECTURE.md#bottlenecks-and-production-design)
