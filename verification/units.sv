@@ -90,6 +90,16 @@ module units;
         .outstanding(outstanding), .position(position)
     );
 
+    reg f_put = 0, f_take = 0;
+    reg [7:0] f_in = 0;
+    wire f_ready, f_valid;
+    wire [7:0] f_out;
+    wire [31:0] f_used;
+    stream_fifo #(.WIDTH(8), .DEPTH(3)) fifo (
+        .clk(clk), .rst(rst), .in_valid(f_put), .in_ready(f_ready), .in_data(f_in),
+        .out_valid(f_valid), .out_ready(f_take), .out_data(f_out), .occupancy(f_used)
+    );
+
     initial begin
         step();
         rst = 0;
@@ -148,7 +158,30 @@ module units;
         kill = 0;
         step();
         assert (r_audit && r_status == 2 && !r_out && r_transmitted == 1);
-        $display("PASS standalone parser, book and risk tests");
+        r_valid = 0;
+
+        f_put = 1;
+        for (integer i = 1; i <= 3; i = i + 1) begin
+            f_in = 8'(i);
+            assert (f_ready);
+            step();
+        end
+        f_in = 4;
+        assert (!f_ready && f_used == 3 && f_out == 1);
+        step();
+        assert (f_out == 1);
+        f_take = 1;
+        #1;
+        assert (f_ready);
+        step();
+        assert (f_used == 3 && f_out == 2);
+        f_put = 0;
+        for (integer i = 2; i <= 4; i = i + 1) begin
+            assert (f_valid && f_out == 8'(i));
+            step();
+        end
+        assert (!f_valid && f_used == 0);
+        $display("PASS standalone parser, book, risk and FIFO tests");
         $finish;
     end
 endmodule

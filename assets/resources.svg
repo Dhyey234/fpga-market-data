@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" role="img" aria-labelledby="title description">
+<title id="title">Placed resource utilization</title>
+<desc id="description">nextpnr · Lattice LFE5U-25F · out of context · debug and cycle counters included</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#425b70"/></marker></defs>
+<rect x="0" y="0" width="1120" height="370" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="38" y="27" width="29" height="4" rx="0" fill="#0b706e" stroke="none"/>
+<text x="38" y="64" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" fill="#122639" font-weight="700" text-anchor="start">Placed resource utilization</text>
+<text x="39" y="91" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">nextpnr · Lattice LFE5U-25F · out of context · debug and cycle counters included</text>
+<text x="39" y="145" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Logic sites</text>
+<rect x="223" y="126" width="675" height="23" rx="4" fill="#edf4fa" stroke="none"/>
+<rect x="223" y="126" width="277.14" height="23" rx="4" fill="#0b706e" stroke="none"/>
+<text x="916" y="144" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">9,972 / 24,288</text>
+<text x="39" y="201" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Flip-flops</text>
+<rect x="223" y="182" width="675" height="23" rx="4" fill="#edf4fa" stroke="none"/>
+<rect x="223" y="182" width="113.31" height="23" rx="4" fill="#0b706e" stroke="none"/>
+<text x="916" y="200" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">4,077 / 24,288</text>
+<text x="39" y="257" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Block RAM</text>
+<rect x="223" y="238" width="675" height="23" rx="4" fill="#edf4fa" stroke="none"/>
+<text x="916" y="256" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">0 / 56</text>
+<text x="39" y="313" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">DSP multipliers</text>
+<rect x="223" y="294" width="675" height="23" rx="4" fill="#edf4fa" stroke="none"/>
+<rect x="223" y="294" width="48.21" height="23" rx="4" fill="#0b706e" stroke="none"/>
+<text x="916" y="312" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">2 / 28</text>
+<text x="39" y="357" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">Logic sites include packed carry and distributed-memory resources.</text>
+</svg>

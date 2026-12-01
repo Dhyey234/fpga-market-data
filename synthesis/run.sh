@@ -5,9 +5,10 @@ source scripts/local-env.sh
 mkdir -p build/synthesis
 case "${1:-}" in
     synth|pnr)
-        rm -f build/synthesis/pnr.json build/synthesis/pnr.log
+        rm -f build/synthesis/pnr.json build/synthesis/pnr.log build/synthesis/mapped-sources.sha256
         yosys -Q -T -l build/synthesis/yosys.log -p 'read_verilog -sv rtl/*.sv; synth_ecp5 -top nanotrade -json build/synthesis/nanotrade.json; check -assert; tee -o build/synthesis/stat.json stat -json' >build/synthesis/synth-console.log
         yosys -V >build/synthesis/yosys.version
+        sha256sum rtl/*.sv >build/synthesis/mapped-sources.sha256
         echo 'ECP5 mapped netlist and cell counts in build/synthesis'
         ;;
     *) echo 'Usage: synthesis/run.sh synth|pnr' >&2; exit 2 ;;

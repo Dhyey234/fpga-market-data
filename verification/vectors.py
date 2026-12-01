@@ -127,6 +127,8 @@ def main():
     command.add_argument("output", type=Path)
     command.add_argument("--bench-frames", type=int, default=10000)
     args = command.parse_args()
+    if args.bench_frames < 64:
+        command.error("--bench-frames must be at least 64 to exercise sustained backpressure")
     args.output.mkdir(parents=True, exist_ok=True)
     steady = dense(18)
     nonmonotonic = [add(1, 100), add(2, 1000, b"S", 1, BASE + 10),

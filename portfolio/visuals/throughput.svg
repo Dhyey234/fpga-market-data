@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" role="img" aria-labelledby="title description">
+<title id="title">Sustained throughput under three traffic profiles</title>
+<desc id="description">Same 10,000-frame replay · frames per 1,000 simulated cycles</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#425b70"/></marker></defs>
+<rect x="0" y="0" width="1120" height="370" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="38" y="27" width="29" height="4" rx="0" fill="#0b706e" stroke="none"/>
+<text x="38" y="64" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" fill="#122639" font-weight="700" text-anchor="start">Sustained throughput under three traffic profiles</text>
+<text x="39" y="91" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">Same 10,000-frame replay · frames per 1,000 simulated cycles</text>
+<text x="40" y="162" font-family="Inter,DejaVu Sans,sans-serif" font-size="17" fill="#122639" font-weight="700" text-anchor="start">Dense</text>
+<rect x="174" y="141" width="729.7" height="27" rx="4" fill="#0b706e" stroke="none"/>
+<text x="920.7" y="161" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">27.03 frames</text>
+<text x="40" y="228" font-family="Inter,DejaVu Sans,sans-serif" font-size="17" fill="#122639" font-weight="700" text-anchor="start">Burst</text>
+<rect x="174" y="207" width="547.29" height="27" rx="4" fill="#254fd4" stroke="none"/>
+<text x="738.29" y="227" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">20.27 frames</text>
+<text x="40" y="294" font-family="Inter,DejaVu Sans,sans-serif" font-size="17" fill="#122639" font-weight="700" text-anchor="start">Stalled</text>
+<rect x="174" y="273" width="669.04" height="27" rx="4" fill="#254fd4" stroke="none"/>
+<text x="860.04" y="293" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">24.78 frames</text>
+<text x="39" y="343" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">Continuous source · periodic source gaps · periodic sink stalls</text>
+</svg>

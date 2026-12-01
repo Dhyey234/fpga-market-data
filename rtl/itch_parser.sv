@@ -51,7 +51,9 @@ module itch_parser #(
         endcase
     end
 
-    assign in_ready = !rst && state != DECODE;
+    wire decode_ready = !out_valid || out_ready;
+    // Decode the finished frame while accepting the next length's high byte.
+    assign in_ready = !rst && (state != DECODE || decode_ready);
     always @(posedge clk) begin
         if (rst) begin
             state <= LENGTH_HI;
@@ -95,12 +97,17 @@ module itch_parser #(
                             state <= DECODE;
                         end
                     end
-                    default: state <= LENGTH_HI;
+                    default: begin end
                 endcase
             end
-            if (state == DECODE && (!out_valid || out_ready)) begin
+            if (state == DECODE && decode_ready) begin
                 frames <= frames + 1;
-                state <= LENGTH_HI;
+                if (in_valid) begin
+                    length[15:8] <= in_byte;
+                    started <= cycle;
+                    state <= LENGTH_LO;
+                end else
+                    state <= LENGTH_HI;
                 if (expected == 0)
                     unsupported <= unsupported + 1;
                 else if (length != expected || id == 0 || ts >= 48'd86400000000000 ||

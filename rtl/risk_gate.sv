@@ -14,7 +14,7 @@ module risk_gate #(
     input wire [31:0] first_cycle, last_cycle, parse_cycle, apply_cycle, signal_cycle, cycle,
     output reg out_valid,
     input wire out_ready,
-    output reg [159:0] out_data,
+    output wire [159:0] out_data,
     output reg [31:0] out_first, out_last, out_parse, out_apply, out_signal, out_risk,
     input wire retire_valid,
     input wire [31:0] retire_id,
@@ -44,9 +44,9 @@ module risk_gate #(
     wire retire = retire_valid && count != 0 && ledger_id[read_ptr] == retire_id;
     wire retired_sell = ledger_sell[read_ptr];
     wire [31:0] retired_qty = ledger_qty[read_ptr];
-    wire [31:0] tx_id = out_data[143:112];
-    wire [31:0] tx_qty = out_data[79:48];
-    wire tx_sell = out_data[144];
+    reg [31:0] tx_id, tx_price, tx_qty;
+    reg [47:0] tx_timestamp;
+    reg tx_sell;
     wire [RESERVED_BITS-1:0] inc_buy = tx && !tx_sell ? RESERVED_BITS'(tx_qty) : 0;
     wire [RESERVED_BITS-1:0] inc_sell = tx && tx_sell ? RESERVED_BITS'(tx_qty) : 0;
     wire [RESERVED_BITS-1:0] dec_buy = retire && !retired_sell ? RESERVED_BITS'(retired_qty) : 0;
@@ -61,9 +61,8 @@ module risk_gate #(
                                     (sell ? $signed(EXPOSURE_BITS'(qty)) : EXPOSURE_BITS'(0));
     wire signed [EXPOSURE_BITS-1:0] position_limit = $signed(EXPOSURE_BITS'(max_position));
     wire [47:0] elapsed = timestamp - last_authorized;
-    wire [159:0] encoded;
-    order_encoder encoder (.sell(sell), .id(next_id), .price(price),
-                           .qty(qty), .timestamp(timestamp), .data(encoded));
+    order_encoder encoder (.sell(tx_sell), .id(tx_id), .price(tx_price),
+                           .qty(tx_qty), .timestamp(tx_timestamp), .data(out_data));
     reg [3:0] decision;
 
     always @* begin
@@ -133,7 +132,11 @@ module risk_gate #(
                 audit_status <= decision;
                 if (decision == PASS) begin
                     out_valid <= 1;
-                    out_data <= encoded;
+                    tx_id <= next_id;
+                    tx_price <= price;
+                    tx_qty <= qty;
+                    tx_timestamp <= timestamp;
+                    tx_sell <= sell;
                     out_first <= first_cycle;
                     out_last <= last_cycle;
                     out_parse <= parse_cycle;

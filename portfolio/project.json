@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "slug": "nanotrade",
+  "title": "NanoTrade",
+  "summary": "An offline FPGA-oriented ITCH market-data, limit order book, strategy and simulated risk pipeline.",
+  "technologies": ["SystemVerilog", "C++20", "Python", "Verilator", "Yosys", "nextpnr", "Lattice ECP5"],
+  "architecture": "architecture.svg",
+  "benchmarks": "benchmarks.json",
+  "case_study": "CASE_STUDY.md",
+  "reproduce": "REPRODUCE.md",
+  "visuals": [
+    "visuals/timing.svg",
+    "visuals/waveform.svg",
+    "visuals/latency.svg",
+    "visuals/throughput.svg",
+    "visuals/resources.svg",
+    "visuals/cpu-rtl.svg"
+  ],
+  "provenance": "Implementation and initial evidence generated with an engineering agent. Offline simulation and out-of-context FPGA tool estimates."
+}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" role="img" aria-labelledby="title description">
+<title id="title">NanoTrade streaming core</title>
+<desc id="description">One clock domain · default elaboration · forward data and ready/valid handshakes</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#425b70"/></marker></defs>
+<rect x="0" y="0" width="1120" height="370" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="38" y="27" width="29" height="4" rx="0" fill="#0b706e" stroke="none"/>
+<text x="38" y="64" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" fill="#122639" font-weight="700" text-anchor="start">NanoTrade streaming core</text>
+<text x="39" y="91" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">One clock domain · default elaboration · forward data and ready/valid handshakes</text>
+<rect x="38" y="134" width="151" height="103" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="51" y="148" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="51" y="174" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">ITCH parser</text>
+<text x="51" y="196" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">8-bit ingress</text>
+<text x="51" y="217" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Length + payload</text>
+<rect x="215" y="134" width="151" height="103" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="228" y="148" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="228" y="174" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Event FIFO</text>
+<text x="228" y="196" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">4 × 345 bits</text>
+<text x="228" y="217" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Normalized events</text>
+<line x1="192" y1="185" x2="210" y2="185" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="392" y="134" width="151" height="103" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="405" y="148" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="405" y="174" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Order book</text>
+<text x="405" y="196" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">8 order slots</text>
+<text x="405" y="217" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">16 levels per side</text>
+<line x1="369" y1="185" x2="387" y2="185" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="569" y="134" width="151" height="103" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="582" y="148" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="582" y="174" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Strategy</text>
+<text x="582" y="196" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">BBO + spread</text>
+<text x="582" y="217" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Four signal modes</text>
+<line x1="546" y1="185" x2="564" y2="185" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="746" y="134" width="151" height="103" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="759" y="148" width="20" height="3" rx="1" fill="#254fd4" stroke="none"/>
+<text x="759" y="174" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Risk + encoder</text>
+<text x="759" y="196" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Pre-trade gate</text>
+<text x="759" y="217" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">4 ledger entries</text>
+<line x1="723" y1="185" x2="741" y2="185" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="923" y="134" width="151" height="103" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="936" y="148" width="20" height="3" rx="1" fill="#254fd4" stroke="none"/>
+<text x="936" y="174" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Simulated sink</text>
+<text x="936" y="196" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">20-byte record</text>
+<text x="936" y="217" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Full fill or cancel</text>
+<line x1="900" y1="185" x2="918" y2="185" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1060" y1="270" x2="54" y2="270" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="555" y="294" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="middle">Backpressure propagates toward byte ingress as holding stages fill.</text>
+<text x="38" y="337" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#0b706e" font-weight="700" text-anchor="start">Instrumentation</text>
+<text x="195" y="337" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">Cycle stamps · parser outcomes · book/risk audits · utilization and stall counters</text>
+</svg>

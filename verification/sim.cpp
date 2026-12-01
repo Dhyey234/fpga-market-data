@@ -31,6 +31,7 @@ struct Summary {
     std::array<unsigned, 8> risk{};
     unsigned active_cycles = 0, bytes = 0, ingress_stall = 0, egress_stall = 0;
     unsigned fifo_peak = 0, transmitted = 0, retire_errors = 0, risk_peak = 0;
+    unsigned book_peak = 0;
     std::int64_t position = 0;
 };
 
@@ -208,6 +209,7 @@ public:
                 const auto result = model.apply(event);
                 ++counts.book.at(static_cast<unsigned>(result));
                 const auto top = model.snapshot();
+                counts.book_peak = std::max(counts.book_peak, unsigned(top.live));
                 require(dut_.audit_book_status == static_cast<unsigned>(result) &&
                         dut_.audit_book_ts == event.timestamp, "book event/status mismatch");
                 require(dut_.audit_bid == top.bid && dut_.audit_ask == top.ask &&
@@ -315,7 +317,7 @@ int test(const fs::path& vectors, const fs::path& output) {
     verify(latency.good() && summary.good(), "cannot create verification logs");
     latency << "scenario,id,first,last,parse,apply,signal,risk,transmit\n";
     summary << "scenario,cycles,bytes,ingress_stall,egress_stall,fifo_peak,orders,retire_errors,"
-               "risk_peak,position,parsed,malformed,unsupported,filtered,book_ok,book_missing,"
+               "risk_peak,book_peak,position,parsed,malformed,unsupported,filtered,book_ok,book_missing,"
                "book_duplicate,book_full,book_price_range,book_quantity,book_invalid,risk_pass,"
                "risk_killed,risk_invalid,risk_quantity,risk_price,risk_outstanding,risk_position,risk_rate\n";
 
@@ -350,6 +352,13 @@ int test(const fs::path& vectors, const fs::path& output) {
                 Profile::Retire::fill);
     add_profile("short_fill", "short", [](Config& c) { c.mode = 1; c.max_position = 1; },
                 Profile::Retire::fill);
+    add_profile("maximum_short", "short", [](Config& c) {
+        c.mode = 1;
+        c.quote_qty = c.max_qty = c.max_position = UINT32_MAX;
+    }, Profile::Retire::fill);
+    add_profile("maximum_long", "risk", [](Config& c) {
+        c.quote_qty = c.max_qty = c.max_position = UINT32_MAX;
+    }, Profile::Retire::fill);
     add_profile("late_completions", "risk", unchanged, Profile::Retire::late, true);
     add_profile("rate_and_time", "rate", [](Config& c) { c.min_spacing = 10; });
     add_profile("fixed_point", "imbalance", [](Config& c) { c.mode = 1; });
@@ -390,6 +399,8 @@ int test(const fs::path& vectors, const fs::path& output) {
         if (profile.name == "reserved_position") require(c.risk[6] == 15 && c.position == 0);
         if (profile.name == "settled_position") require(c.risk[6] == 15 && c.position == 2);
         if (profile.name == "short_fill") require(c.position == -1);
+        if (profile.name == "maximum_short") require(c.transmitted == 1 && c.position == -4294967295LL);
+        if (profile.name == "maximum_long") require(c.transmitted == 1 && c.position == 4294967295LL);
         if (profile.name == "late_completions") require(c.retire_errors == 2 && c.transmitted > 2);
         if (profile.name == "rate_and_time") require(c.risk[2] == 1 && c.risk[7] == 2 && c.transmitted == 2);
         if (profile.name == "spread_filtered") require(c.transmitted == 0);
@@ -400,7 +411,7 @@ int test(const fs::path& vectors, const fs::path& output) {
 
         summary << profile.name << ',' << c.active_cycles << ',' << c.bytes << ',' << c.ingress_stall
                 << ',' << c.egress_stall << ',' << c.fifo_peak << ',' << c.transmitted << ','
-                << c.retire_errors << ',' << c.risk_peak << ',' << c.position;
+                << c.retire_errors << ',' << c.risk_peak << ',' << c.book_peak << ',' << c.position;
         for (const auto value : c.parse) summary << ',' << value;
         for (const auto value : c.book) summary << ',' << value;
         for (const auto value : c.risk) summary << ',' << value;

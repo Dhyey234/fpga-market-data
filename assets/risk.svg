@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 391" role="img" aria-labelledby="title description">
+<title id="title">Pre-trade authorization and order ledger</title>
+<desc id="description">One pending authorization; in-order simulated settlement after transmission</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#425b70"/></marker></defs>
+<rect x="0" y="0" width="1120" height="391" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="38" y="27" width="29" height="4" rx="0" fill="#0b706e" stroke="none"/>
+<text x="38" y="64" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" fill="#122639" font-weight="700" text-anchor="start">Pre-trade authorization and order ledger</text>
+<text x="39" y="91" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">One pending authorization; in-order simulated settlement after transmission</text>
+<rect x="39" y="132" width="231" height="114" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="52" y="146" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="52" y="172" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Candidate</text>
+<text x="52" y="194" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Side · price · qty</text>
+<text x="52" y="215" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Exchange timestamp</text>
+<rect x="309" y="132" width="231" height="114" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="322" y="146" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="322" y="172" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Risk decision</text>
+<text x="322" y="194" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Kill, limits, exposure</text>
+<text x="322" y="215" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">ID and timestamp spacing</text>
+<line x1="276" y1="188" x2="302" y2="188" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="579" y="132" width="231" height="114" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="592" y="146" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="592" y="172" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Authorized register</text>
+<text x="592" y="194" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">One stable ready/valid word</text>
+<text x="592" y="215" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Monotonic 32-bit ID</text>
+<line x1="546" y1="188" x2="572" y2="188" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="849" y="132" width="231" height="114" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="862" y="146" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="862" y="172" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Transmitted ledger</text>
+<text x="862" y="194" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Outstanding side reservations</text>
+<text x="862" y="215" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Oldest full fill or cancel</text>
+<line x1="816" y1="188" x2="842" y2="188" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1021" y1="282" x2="423" y2="282" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="725" y="310" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="middle">Position, reservations and count feed the next risk decision.</text>
+<text x="39" y="354" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">A rejected candidate increments the risk counter and produces no outbound record.</text>
+</svg>

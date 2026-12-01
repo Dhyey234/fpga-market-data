@@ -1,0 +1,537 @@
+{
+  "capacity_sweep": {
+    "medium": {
+      "event_fifo_depth": 4,
+      "levels_per_side": 32,
+      "mapped_cells": {
+        "$scopeinfo": 6,
+        "CCU2C": 817,
+        "L6MUX21": 1009,
+        "LUT4": 14282,
+        "MULT18X18D": 2,
+        "PFUMX": 2453,
+        "TRELLIS_DPR16X4": 113,
+        "TRELLIS_FF": 5793
+      },
+      "order_slots": 16
+    },
+    "small": {
+      "event_fifo_depth": 2,
+      "levels_per_side": 8,
+      "mapped_cells": {
+        "$scopeinfo": 6,
+        "CCU2C": 799,
+        "L6MUX21": 237,
+        "LUT4": 4549,
+        "MULT18X18D": 2,
+        "PFUMX": 741,
+        "TRELLIS_DPR16X4": 112,
+        "TRELLIS_FF": 3228
+      },
+      "order_slots": 4
+    }
+  },
+  "cpu_measured": {
+    "checksum": "e9b106e1221f6bdc",
+    "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz",
+    "frames_per_replay": 10000,
+    "kernel": "6.18.40.1-microsoft-standard-WSL2",
+    "ns_per_frame": {
+      "max": 226.01,
+      "mean": 168.08300066666666,
+      "min": 103.103,
+      "p50": 190.226,
+      "p95": 226.01,
+      "p99": 226.01,
+      "samples": 15
+    },
+    "orders_per_replay": 9999,
+    "replays_per_trial": 10,
+    "trials": 15
+  },
+  "evidence": "../results/metrics.json",
+  "parser_decode_overlap": {
+    "burst": {
+      "baseline_cycles": 506497,
+      "optimized_cycles": 493341,
+      "throughput_improvement_pct": 2.666715314559309
+    },
+    "dense": {
+      "baseline_cycles": 380012,
+      "optimized_cycles": 370013,
+      "throughput_improvement_pct": 2.7023374854397098
+    },
+    "stalled": {
+      "baseline_cycles": 416987,
+      "optimized_cycles": 403562,
+      "throughput_improvement_pct": 3.326626391979426
+    }
+  },
+  "place_and_route": {
+    "critical_path": {
+      "delay_ns": 33.92500010877848,
+      "end": "strategy.out_signal_TRELLIS_FF_Q_29",
+      "routing_ns": 22.1700000166893,
+      "start": "book.asks[13]_TRELLIS_FF_Q_13"
+    },
+    "device": "LFE5U-25F CABGA256 speed grade 6",
+    "estimated_fmax_mhz": 29.476787567138672,
+    "out_of_context": true,
+    "seed": 1,
+    "target_mhz": 25,
+    "timing_target_met": true,
+    "tool": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.9-3)",
+    "utilization": {
+      "ALU54B": {
+        "available": 14,
+        "used": 0
+      },
+      "CLKDIVF": {
+        "available": 4,
+        "used": 0
+      },
+      "DCCA": {
+        "available": 56,
+        "used": 0
+      },
+      "DCSC": {
+        "available": 2,
+        "used": 0
+      },
+      "DCUA": {
+        "available": 1,
+        "used": 0
+      },
+      "DDRDLL": {
+        "available": 4,
+        "used": 0
+      },
+      "DLLDELD": {
+        "available": 8,
+        "used": 0
+      },
+      "DP16KD": {
+        "available": 56,
+        "used": 0
+      },
+      "DQSBUFM": {
+        "available": 8,
+        "used": 0
+      },
+      "DTR": {
+        "available": 1,
+        "used": 0
+      },
+      "ECLKBRIDGECS": {
+        "available": 2,
+        "used": 0
+      },
+      "ECLKSYNCB": {
+        "available": 10,
+        "used": 0
+      },
+      "EHXPLLL": {
+        "available": 2,
+        "used": 0
+      },
+      "EXTREFB": {
+        "available": 1,
+        "used": 0
+      },
+      "GSR": {
+        "available": 1,
+        "used": 0
+      },
+      "IOLOGIC": {
+        "available": 128,
+        "used": 0
+      },
+      "JTAGG": {
+        "available": 1,
+        "used": 0
+      },
+      "MULT18X18D": {
+        "available": 28,
+        "used": 2
+      },
+      "OSCG": {
+        "available": 1,
+        "used": 0
+      },
+      "PCSCLKDIV": {
+        "available": 2,
+        "used": 0
+      },
+      "SEDGA": {
+        "available": 1,
+        "used": 0
+      },
+      "SIOLOGIC": {
+        "available": 69,
+        "used": 0
+      },
+      "TRELLIS_COMB": {
+        "available": 24288,
+        "used": 9972
+      },
+      "TRELLIS_ECLKBUF": {
+        "available": 8,
+        "used": 0
+      },
+      "TRELLIS_FF": {
+        "available": 24288,
+        "used": 4077
+      },
+      "TRELLIS_IO": {
+        "available": 197,
+        "used": 0
+      },
+      "TRELLIS_RAMW": {
+        "available": 3036,
+        "used": 112
+      },
+      "USRMCLK": {
+        "available": 1,
+        "used": 0
+      }
+    }
+  },
+  "schema_version": 1,
+  "simulated_rtl": {
+    "burst": {
+      "book_duplicate": 0,
+      "book_events_per_cycle": 0.02026995526420873,
+      "book_full": 0,
+      "book_invalid": 0,
+      "book_missing": 0,
+      "book_ok": 10000,
+      "book_peak": 2,
+      "book_price_range": 0,
+      "book_quantity": 0,
+      "bytes": 370006,
+      "cycles": 493341,
+      "egress_stall": 0,
+      "fifo_peak": 1,
+      "filtered": 0,
+      "frames": 10000,
+      "frames_per_cycle": 0.02026995526420873,
+      "ingress_stall": 0,
+      "input_bytes_per_cycle": 0.7500005067488816,
+      "latencies_cycles": {
+        "book_path_from_decode": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "samples": 9999
+        },
+        "framed_input_to_order": {
+          "max": 106,
+          "mean": 54.001700170017,
+          "min": 42,
+          "p50": 42,
+          "p95": 106,
+          "p99": 106,
+          "samples": 9999
+        },
+        "output_after_risk": {
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "samples": 9999
+        },
+        "parse_after_last_byte": {
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "samples": 9999
+        },
+        "risk_after_signal": {
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "samples": 9999
+        },
+        "signal_after_apply": {
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "samples": 9999
+        },
+        "tick_to_order": {
+          "max": 6,
+          "mean": 6.0,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": 6,
+          "samples": 9999
+        }
+      },
+      "malformed": 0,
+      "orders": 9999,
+      "parsed": 10000,
+      "position": 0,
+      "retire_errors": 0,
+      "risk_decisions_per_cycle": 0.02026792826868231,
+      "risk_invalid": 0,
+      "risk_killed": 0,
+      "risk_outstanding": 0,
+      "risk_pass": 9999,
+      "risk_peak": 1,
+      "risk_position": 0,
+      "risk_price": 0,
+      "risk_quantity": 0,
+      "risk_rate": 0,
+      "unsupported": 0
+    },
+    "dense": {
+      "book_duplicate": 0,
+      "book_events_per_cycle": 0.027026077462143222,
+      "book_full": 0,
+      "book_invalid": 0,
+      "book_missing": 0,
+      "book_ok": 10000,
+      "book_peak": 2,
+      "book_price_range": 0,
+      "book_quantity": 0,
+      "bytes": 370006,
+      "cycles": 370013,
+      "egress_stall": 0,
+      "fifo_peak": 1,
+      "filtered": 0,
+      "frames": 10000,
+      "frames_per_cycle": 0.027026077462143222,
+      "ingress_stall": 0,
+      "input_bytes_per_cycle": 0.9999810817457765,
+      "latencies_cycles": {
+        "book_path_from_decode": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "samples": 9999
+        },
+        "framed_input_to_order": {
+          "max": 47,
+          "mean": 42.000500050005,
+          "min": 42,
+          "p50": 42,
+          "p95": 42,
+          "p99": 42,
+          "samples": 9999
+        },
+        "output_after_risk": {
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "samples": 9999
+        },
+        "parse_after_last_byte": {
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "samples": 9999
+        },
+        "risk_after_signal": {
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "samples": 9999
+        },
+        "signal_after_apply": {
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "samples": 9999
+        },
+        "tick_to_order": {
+          "max": 6,
+          "mean": 6.0,
+          "min": 6,
+          "p50": 6,
+          "p95": 6,
+          "p99": 6,
+          "samples": 9999
+        }
+      },
+      "malformed": 0,
+      "orders": 9999,
+      "parsed": 10000,
+      "position": 0,
+      "retire_errors": 0,
+      "risk_decisions_per_cycle": 0.027023374854397007,
+      "risk_invalid": 0,
+      "risk_killed": 0,
+      "risk_outstanding": 0,
+      "risk_pass": 9999,
+      "risk_peak": 1,
+      "risk_position": 0,
+      "risk_price": 0,
+      "risk_quantity": 0,
+      "risk_rate": 0,
+      "unsupported": 0
+    },
+    "stalled": {
+      "book_duplicate": 0,
+      "book_events_per_cycle": 0.02477933997750036,
+      "book_full": 0,
+      "book_invalid": 0,
+      "book_missing": 0,
+      "book_ok": 10000,
+      "book_peak": 2,
+      "book_price_range": 0,
+      "book_quantity": 0,
+      "bytes": 370006,
+      "cycles": 403562,
+      "egress_stall": 127219,
+      "fifo_peak": 4,
+      "filtered": 0,
+      "frames": 10000,
+      "frames_per_cycle": 0.02477933997750036,
+      "ingress_stall": 33549,
+      "input_bytes_per_cycle": 0.9168504467714998,
+      "latencies_cycles": {
+        "book_path_from_decode": {
+          "max": 540,
+          "mean": 37.285928592859285,
+          "min": 2,
+          "p50": 2,
+          "p95": 253,
+          "p99": 288,
+          "samples": 9999
+        },
+        "framed_input_to_order": {
+          "max": 692,
+          "mean": 115.80698069806981,
+          "min": 42,
+          "p50": 42,
+          "p95": 400,
+          "p99": 435,
+          "samples": 9999
+        },
+        "output_after_risk": {
+          "max": 646,
+          "mean": 13.723172317231723,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 394,
+          "samples": 9999
+        },
+        "parse_after_last_byte": {
+          "max": 356,
+          "mean": 4.355235523552356,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 104,
+          "samples": 9999
+        },
+        "risk_after_signal": {
+          "max": 611,
+          "mean": 12.818681868186818,
+          "min": 1,
+          "p50": 1,
+          "p95": 2,
+          "p99": 359,
+          "samples": 9999
+        },
+        "signal_after_apply": {
+          "max": 575,
+          "mean": 11.623462346234623,
+          "min": 1,
+          "p50": 1,
+          "p95": 2,
+          "p99": 323,
+          "samples": 9999
+        },
+        "tick_to_order": {
+          "max": 651,
+          "mean": 79.8064806480648,
+          "min": 6,
+          "p50": 6,
+          "p95": 364,
+          "p99": 399,
+          "samples": 9999
+        }
+      },
+      "malformed": 0,
+      "orders": 9999,
+      "parsed": 10000,
+      "position": 0,
+      "retire_errors": 0,
+      "risk_decisions_per_cycle": 0.024776862043502608,
+      "risk_invalid": 0,
+      "risk_killed": 0,
+      "risk_outstanding": 0,
+      "risk_pass": 9999,
+      "risk_peak": 1,
+      "risk_position": 0,
+      "risk_price": 0,
+      "risk_quantity": 0,
+      "risk_rate": 0,
+      "unsupported": 0
+    }
+  },
+  "synthesis": {
+    "family": "ECP5",
+    "mapped_cells": {
+      "$scopeinfo": 6,
+      "CCU2C": 804,
+      "L6MUX21": 356,
+      "LUT4": 7480,
+      "MULT18X18D": 2,
+      "PFUMX": 1325,
+      "TRELLIS_DPR16X4": 112,
+      "TRELLIS_FF": 4077
+    },
+    "netlist_sha256": "42cf79da8b044adb85c5fc55ea384f770bc287b09526581f9549c5bb5c7cd1a0",
+    "tool": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "verification": {
+    "differential_scenarios": 29,
+    "directed_reset": "partial frame and stalled outbound record",
+    "random_frames": 12000,
+    "random_seeds": [
+      101,
+      202,
+      303
+    ],
+    "standalone_rtl": [
+      "parser",
+      "book",
+      "risk",
+      "fifo"
+    ]
+  }
+}

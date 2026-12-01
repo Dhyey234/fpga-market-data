@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 550" role="img" aria-labelledby="title description">
+<title id="title">Verilator stream waveform</title>
+<desc id="description">Digital transitions rendered from pipeline.vcd around the first simulated order</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#425b70"/></marker></defs>
+<rect x="0" y="0" width="1120" height="550" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="38" y="27" width="29" height="4" rx="0" fill="#0b706e" stroke="none"/>
+<text x="38" y="64" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" fill="#122639" font-weight="700" text-anchor="start">Verilator stream waveform</text>
+<text x="39" y="91" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">Digital transitions rendered from pipeline.vcd around the first simulated order</text>
+<line x1="205" y1="121" x2="205" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="205" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">88</text>
+<line x1="295" y1="121" x2="295" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="295" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">89</text>
+<line x1="385" y1="121" x2="385" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="385" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">90</text>
+<line x1="475" y1="121" x2="475" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="475" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">91</text>
+<line x1="565" y1="121" x2="565" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="565" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">92</text>
+<line x1="655" y1="121" x2="655" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="655" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">93</text>
+<line x1="745" y1="121" x2="745" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="745" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">94</text>
+<line x1="835" y1="121" x2="835" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="835" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">95</text>
+<line x1="925" y1="121" x2="925" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="925" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">96</text>
+<line x1="1015" y1="121" x2="1015" y2="512" stroke="#d5e1ec" stroke-width="1"/>
+<text x="1015" y="533" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="middle">97</text>
+<text x="39" y="145" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">clk</text>
+<path d="M 205 150 H 250 V 133 H 295 V 150 H 340 V 133 H 385 V 150 H 430 V 133 H 475 V 150 H 520 V 133 H 565 V 150 H 610 V 133 H 655 V 150 H 700 V 133 H 745 V 150 H 790 V 133 H 835 V 150 H 880 V 133 H 925 V 150 H 970 V 133 H 1015 V 150 H 1060 V 133" fill="none" stroke="#0b706e" stroke-width="2" stroke-linejoin="round"/>
+<text x="39" y="184" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">in_valid</text>
+<path d="M 205 172 H 250 V 172 H 295 V 172 H 340 V 172 H 385 V 172 H 430 V 172 H 475 V 172 H 520 V 172 H 565 V 172 H 610 V 172 H 655 V 172 H 700 V 172 H 745 V 172 H 790 V 172 H 835 V 172 H 880 V 172 H 925 V 172 H 970 V 172 H 1015 V 172 H 1060 V 172" fill="none" stroke="#0b706e" stroke-width="2" stroke-linejoin="round"/>
+<text x="39" y="223" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">in_ready</text>
+<path d="M 205 211 H 250 V 211 H 295 V 211 H 340 V 211 H 385 V 211 H 430 V 211 H 475 V 211 H 520 V 211 H 565 V 211 H 610 V 211 H 655 V 211 H 700 V 211 H 745 V 211 H 790 V 211 H 835 V 211 H 880 V 211 H 925 V 211 H 970 V 211 H 1015 V 211 H 1060 V 211" fill="none" stroke="#0b706e" stroke-width="2" stroke-linejoin="round"/>
+<text x="39" y="262" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">p_valid</text>
+<path d="M 205 267 H 250 V 267 H 295 V 267 H 340 V 267 H 385 V 267 H 430 V 250 H 475 V 250 H 520 V 267 H 565 V 267 H 610 V 267 H 655 V 267 H 700 V 267 H 745 V 267 H 790 V 267 H 835 V 267 H 880 V 267 H 925 V 267 H 970 V 267 H 1015 V 267 H 1060 V 267" fill="none" stroke="#0b706e" stroke-width="2" stroke-linejoin="round"/>
+<text x="39" y="301" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">f_valid</text>
+<path d="M 205 306 H 250 V 306 H 295 V 306 H 340 V 306 H 385 V 306 H 430 V 306 H 475 V 306 H 520 V 289 H 565 V 289 H 610 V 306 H 655 V 306 H 700 V 306 H 745 V 306 H 790 V 306 H 835 V 306 H 880 V 306 H 925 V 306 H 970 V 306 H 1015 V 306 H 1060 V 306" fill="none" stroke="#0b706e" stroke-width="2" stroke-linejoin="round"/>
+<text x="39" y="340" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">audit_book_valid</text>
+<path d="M 205 345 H 250 V 345 H 295 V 345 H 340 V 345 H 385 V 345 H 430 V 345 H 475 V 345 H 520 V 345 H 565 V 345 H 610 V 328 H 655 V 328 H 700 V 345 H 745 V 345 H 790 V 345 H 835 V 345 H 880 V 345 H 925 V 345 H 970 V 345 H 1015 V 345 H 1060 V 345" fill="none" stroke="#0b706e" stroke-width="2" stroke-linejoin="round"/>
+<text x="39" y="379" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">s_valid</text>
+<path d="M 205 384 H 250 V 384 H 295 V 384 H 340 V 384 H 385 V 384 H 430 V 384 H 475 V 384 H 520 V 384 H 565 V 384 H 610 V 384 H 655 V 384 H 700 V 367 H 745 V 367 H 790 V 384 H 835 V 384 H 880 V 384 H 925 V 384 H 970 V 384 H 1015 V 384 H 1060 V 384" fill="none" stroke="#0b706e" stroke-width="2" stroke-linejoin="round"/>
+<text x="39" y="418" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">audit_risk_valid</text>
+<path d="M 205 423 H 250 V 423 H 295 V 423 H 340 V 423 H 385 V 423 H 430 V 423 H 475 V 423 H 520 V 423 H 565 V 423 H 610 V 423 H 655 V 423 H 700 V 423 H 745 V 423 H 790 V 406 H 835 V 406 H 880 V 423 H 925 V 423 H 970 V 423 H 1015 V 423 H 1060 V 423" fill="none" stroke="#254fd4" stroke-width="2" stroke-linejoin="round"/>
+<text x="39" y="457" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">out_valid</text>
+<path d="M 205 462 H 250 V 462 H 295 V 462 H 340 V 462 H 385 V 462 H 430 V 462 H 475 V 462 H 520 V 462 H 565 V 462 H 610 V 462 H 655 V 462 H 700 V 462 H 745 V 462 H 790 V 445 H 835 V 445 H 880 V 462 H 925 V 462 H 970 V 462 H 1015 V 462 H 1060 V 462" fill="none" stroke="#254fd4" stroke-width="2" stroke-linejoin="round"/>
+<text x="39" y="496" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#122639" font-weight="400" text-anchor="start">out_ready</text>
+<path d="M 205 484 H 250 V 484 H 295 V 484 H 340 V 484 H 385 V 484 H 430 V 484 H 475 V 484 H 520 V 484 H 565 V 484 H 610 V 484 H 655 V 484 H 700 V 484 H 745 V 484 H 790 V 484 H 835 V 484 H 880 V 484 H 925 V 484 H 970 V 484 H 1015 V 484 H 1060 V 484" fill="none" stroke="#0b706e" stroke-width="2" stroke-linejoin="round"/>
+</svg>

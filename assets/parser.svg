@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" role="img" aria-labelledby="title description">
+<title id="title">ITCH parser</title>
+<desc id="description">Length-framed big-endian input, bounded payload storage and decode overlap</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#425b70"/></marker></defs>
+<rect x="0" y="0" width="1120" height="370" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="38" y="27" width="29" height="4" rx="0" fill="#0b706e" stroke="none"/>
+<text x="38" y="64" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" fill="#122639" font-weight="700" text-anchor="start">ITCH parser</text>
+<text x="39" y="91" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">Length-framed big-endian input, bounded payload storage and decode overlap</text>
+<rect x="39" y="132" width="222" height="115" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="52" y="146" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="52" y="172" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Length high</text>
+<text x="52" y="194" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Capture upper length byte</text>
+<rect x="296" y="132" width="222" height="115" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="309" y="146" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="309" y="172" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Length low</text>
+<text x="309" y="194" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Capture lower length byte</text>
+<text x="309" y="215" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Zero length → malformed</text>
+<line x1="267" y1="185" x2="289" y2="185" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="553" y="132" width="222" height="115" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="566" y="146" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="566" y="172" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Payload</text>
+<text x="566" y="194" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Store first 40 bytes</text>
+<text x="566" y="215" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Drain declared length</text>
+<line x1="524" y1="185" x2="546" y2="185" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="810" y="132" width="222" height="115" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="823" y="146" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="823" y="172" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Decode</text>
+<text x="823" y="194" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Validate shape and fields</text>
+<text x="823" y="215" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Filter locate and stock</text>
+<line x1="781" y1="185" x2="803" y2="185" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="918" y1="271" x2="411" y2="271" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="665" y="298" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="middle">With space at decode, accept the next high byte and enter Length low.</text>
+<text x="39" y="337" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" fill="#425b70" font-weight="400" text-anchor="start">A blocked decoder retains its complete frame and holds ingress ready low.</text>
+</svg>

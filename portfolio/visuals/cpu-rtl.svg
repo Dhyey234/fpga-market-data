@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 331" role="img" aria-labelledby="title description">
+<title id="title">CPU replay and RTL timing</title>
+<desc id="description">Identical input fixture · separate metrics and measurement boundaries</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#425b70"/></marker></defs>
+<rect x="0" y="0" width="1120" height="331" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="38" y="27" width="29" height="4" rx="0" fill="#0b706e" stroke="none"/>
+<text x="38" y="64" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" fill="#122639" font-weight="700" text-anchor="start">CPU replay and RTL timing</text>
+<text x="39" y="91" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">Identical input fixture · separate metrics and measurement boundaries</text>
+<rect x="39" y="127" width="494" height="129" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="52" y="141" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="52" y="167" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">C++ CPU replay</text>
+<text x="52" y="189" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">190.23 median ns per frame (measured wall time)</text>
+<text x="52" y="210" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">15 trials · parse, update, signal, risk, encode and settle</text>
+<rect x="548" y="127" width="533" height="129" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="561" y="141" width="20" height="3" rx="1" fill="#254fd4" stroke="none"/>
+<text x="561" y="167" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">RTL cycle simulation</text>
+<text x="561" y="189" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">37.00 cycles per frame (sustained input)</text>
+<text x="561" y="210" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">6 cycles median from last byte to wire transfer</text>
+<text x="39" y="294" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">CPU batch timing and RTL post-arrival latency use different endpoints.</text>
+</svg>

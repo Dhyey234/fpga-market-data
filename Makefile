@@ -7,7 +7,7 @@ BUILD := $(CURDIR)/build
 SIM := $(BUILD)/verilator/Vnanotrade
 UNITS := $(BUILD)/units/Vunits
 
-.PHONY: all setup lint build vectors test benchmark synth pnr results clean
+.PHONY: all setup lint build vectors test benchmark synth pnr sweep results clean
 all: test
 
 setup:
@@ -42,6 +42,7 @@ $(BUILD)/cpu_bench: benchmarks/cpu.cpp reference/engine.cpp reference/engine.hpp
 	$(CXX) -std=c++20 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Ireference benchmarks/cpu.cpp reference/engine.cpp -o $@
 
 benchmark: test $(BUILD)/cpu_bench
+	$(CXX) --version > $(BUILD)/cpu-compiler.txt
 	$(BUILD)/cpu_bench $(BUILD)/vectors/dense.itch $(BUILD)/cpu.csv
 
 synth:
@@ -49,6 +50,9 @@ synth:
 
 pnr:
 	bash synthesis/run.sh pnr
+
+sweep:
+	bash synthesis/sweep.sh
 
 results: benchmark
 	python3 scripts/report.py

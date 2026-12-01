@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" role="img" aria-labelledby="title description">
+<title id="title">Book memory organization</title>
+<desc id="description">Associative order IDs and two directly indexed aggregate banks</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#425b70"/></marker></defs>
+<rect x="0" y="0" width="1120" height="370" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="38" y="27" width="29" height="4" rx="0" fill="#0b706e" stroke="none"/>
+<text x="38" y="64" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" fill="#122639" font-weight="700" text-anchor="start">Book memory organization</text>
+<text x="39" y="91" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">Associative order IDs and two directly indexed aggregate banks</text>
+<rect x="39" y="140" width="236" height="112" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="52" y="154" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="52" y="180" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">8 live-order slots</text>
+<text x="52" y="202" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">ID 64 b  ·  quantity 32 b</text>
+<text x="52" y="223" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">side 1 b  ·  level 4 b  ·  valid 1 b</text>
+<rect x="320" y="140" width="230" height="112" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="333" y="154" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="333" y="180" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Validate and apply</text>
+<text x="333" y="202" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Parallel old/new ID lookup</text>
+<text x="333" y="223" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Release or reuse original slot</text>
+<rect x="595" y="124" width="202" height="88" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="608" y="138" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="608" y="164" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Bid bank</text>
+<text x="608" y="186" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">16 × 35-bit totals</text>
+<rect x="595" y="229" width="202" height="88" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="608" y="243" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="608" y="269" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Ask bank</text>
+<text x="608" y="291" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">16 × 35-bit totals</text>
+<rect x="842" y="140" width="239" height="112" rx="10" fill="#edf4fa" stroke="#d5e1ec"/>
+<rect x="855" y="154" width="20" height="3" rx="1" fill="#0b706e" stroke="none"/>
+<text x="855" y="180" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#122639" font-weight="700" text-anchor="start">Balanced BBO tree</text>
+<text x="855" y="202" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Highest bid / lowest ask</text>
+<text x="855" y="223" font-family="Inter,DejaVu Sans,sans-serif" font-size="13" fill="#425b70" font-weight="400" text-anchor="start">Level quantity and spread</text>
+<line x1="279" y1="196" x2="314" y2="196" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="555" y1="196" x2="589" y2="167" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="802" y1="167" x2="837" y2="196" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="555" y1="196" x2="589" y2="266" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="802" y1="266" x2="837" y2="196" stroke="#425b70" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="39" y="339" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" fill="#425b70" font-weight="400" text-anchor="start">Two different levels can update together during one replacement.</text>
+</svg>
